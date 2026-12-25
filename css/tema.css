@@ -1,0 +1,36 @@
+/* Estética de garabatos: tinta azul sobre blanco, con rosa y violeta.
+   Se carga en todas las páginas, después de estilo.css. */
+:root{
+  --papel:#fdfcff; --papel-hondo:#d5dcf2; --tinta:#22365f; --tinta-suave:#51658f;
+  --linea:#2f5f9e; --rosa:#c42570; --violeta:#7a4bab;
+  --titulos:Almendra,Georgia,serif; --cuerpo:Alegreya,Georgia,serif;
+}
+/* Las letras se cargan en estilo.css. Números altos y parejos, para que se lean de un vistazo. */
+body{font-size:1.25rem;line-height:1.55;font-variant-numeric:lining-nums}
+.circulo,.dato dd,.vida,.gema,.atributos dd,.registro .numero{font-family:var(--cuerpo)!important;font-variant-numeric:lining-nums!important}
+
+/* Páginas de campaña */
+.libro .cabecera{position:relative;isolation:isolate}
+.cabecera::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/sitio/trama-garabato.svg) 0 0/340px;opacity:.13;pointer-events:none}
+.cabecera h1{font-size:clamp(2.4rem,6vw,4rem)}
+.contenido h2{font-size:2.15rem;color:var(--linea)}
+.contenido h3{font-size:1.5rem}
+.contenido aside h2{font-size:1.55rem}
+.contenido .cuando{font-size:1.6rem}
+.grupo .nombre{font-size:1.4rem}
+blockquote{font:700 1.45rem/1.35 var(--titulos)}
+/* bordes irregulares, como hechos a mano */
+.retrato{border:3px solid var(--linea);border-radius:48% 52% 14px 10px/38% 42% 12px 16px}
+.solapas a{border-radius:14px 10px 0 0/12px 16px 0 0}
+.registro li,.paginas{border-top:3px dotted #a9bbdf}
+.mapa,.entrada img{border:3px solid var(--linea);border-radius:14px 10px 16px 9px}
+
+/* Ajustes de tamaño para esta letra */
+.portada h1{font-size:clamp(2.6rem,7vw,4.2rem)!important}
+.hoja .cinta h2{font-size:clamp(1.55rem,5vw,2.5rem)!important}
+.contenido .caja h3{font-size:1.4rem!important}
+.fichas .nombre{font-size:1.4rem!important}
+.circulo{font-weight:700!important;font-size:2.3rem!important}
+.rotulo{font-size:1.05rem!important}
+.tiradas small{font-size:.85em}
+@media(max-width:40rem){body{font-size:1.1875rem}.rotulo{font-size:.95rem!important}}

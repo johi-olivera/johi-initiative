@@ -1,0 +1,73 @@
+/* Pantalla de campaña, a juego con la portada.
+   Para sacar algo, borrá su bloque. */
+
+/* Fondo: el mismo de la bienvenida, quieto mientras se baja */
+.libro{background:
+  url(../img/sitio/fondo-cuadricula.svg) 50% 0/240px fixed,
+  url(../img/sitio/fondo-manchas.svg) center/100% 100% no-repeat fixed,
+  #f3effc}
+
+/* Dados a los costados, si hay lugar */
+@media(min-width:96rem) and (min-height:42rem){
+  .libro::before,.libro::after{content:"";position:fixed;bottom:1.5rem;width:min(calc(50vw - 39rem),19rem);aspect-ratio:1/2;pointer-events:none}
+  .libro::before{left:1.2rem;background:url(../img/sitio/garabatos-1.svg) left bottom/contain no-repeat}
+  .libro::after{right:1.2rem;background:url(../img/sitio/garabatos-2.svg) right bottom/contain no-repeat}
+}
+
+/* Encabezado: los garabatos se aclaran detrás del texto */
+.cabecera{z-index:2}
+.cabecera::before{opacity:.2;
+  -webkit-mask:radial-gradient(ellipse 36rem 13rem at calc(50% - 16rem) 50%,rgb(0 0 0/.12) 45%,#000);
+  mask:radial-gradient(ellipse 36rem 13rem at calc(50% - 16rem) 50%,rgb(0 0 0/.12) 45%,#000)}
+.sello{position:absolute;right:max(1.25rem,calc((100% - 66rem)/2));top:50%;width:11rem;height:11rem;margin-top:-5.5rem;
+  display:grid;place-items:center;background:url(../img/sitio/rayitos.svg) center/contain no-repeat}
+.sello .emblema{width:52%;stroke:#fff;stroke-width:4.5}
+@media(max-width:48rem){.sello{display:none}}
+
+/* La hoja donde va el contenido */
+.contenido{position:relative;z-index:1;max-width:71rem;min-height:60vh;margin-bottom:3.5rem;padding:2.75rem 2.5rem 3.5rem;
+  background:var(--papel);border:3px solid var(--linea);border-top:0;border-radius:0 0 26px 18px/0 0 20px 28px;
+  box-shadow:8px 9px 0 rgb(122 75 171/.22)}
+@media(max-width:72rem){.contenido{margin-bottom:0;padding-inline:1.25rem;border:0;border-radius:0;box-shadow:none}}
+
+/* Títulos subrayados a mano */
+.contenido h2::after{content:"";display:block;width:7.5rem;height:12px;margin-top:.15rem;background:url(../img/sitio/subrayado.svg) left/contain no-repeat}
+.contenido aside h2::after{display:none}
+
+/* Próxima sesión: una nota pegada con cinta */
+.nota{position:relative;padding:1.7rem 1.3rem 1rem;background:#fde0ec;border-radius:3px 5px 22px 4px;transform:rotate(1.6deg);box-shadow:4px 5px 0 rgb(47 95 158/.18)}
+.nota::before{content:"";position:absolute;top:-.75rem;left:50%;width:6.5rem;height:1.6rem;margin-left:-3.25rem;transform:rotate(-3deg);
+  background:repeating-linear-gradient(45deg,#c7b2ec 0 8px,#d9caf4 8px 16px);opacity:.92}
+.contenido .nota h2,.contenido .nota .cuando{color:var(--tinta)}
+.contenido .nota .cuando{color:#a51a5b}
+.nota p:last-child{margin:0}
+
+/* Misiones con casillero */
+.misiones li{position:relative;padding-left:2.1rem}
+.misiones li::before{content:"";position:absolute;left:0;top:.25rem;width:1.35rem;height:1.35rem;border:3px solid var(--linea);border-radius:6px 4px 7px 5px;background:center/contain no-repeat}
+.misiones .completada::before{background-color:#d8f0e0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10l5 5 8-11' fill='none' stroke='%231f7a4d' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.misiones .fallida::before{background-color:#fde0ec;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5L5 15' fill='none' stroke='%23c42570' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* Retratos: un color por personaje */
+.tono-0{--tono:#d63384;--sombra:#fbcfe3}
+.tono-1{--tono:#7a4bab;--sombra:#dccdf5}
+.tono-2{--tono:#3b56b5;--sombra:#c9d8fa}
+.retrato{border-color:var(--tono);box-shadow:7px 7px 0 var(--sombra)}
+.inicial{background:var(--tono);color:#fff}
+.grupo .retrato{transition:transform .2s}
+.grupo a:hover .retrato,.grupo a:focus-visible .retrato{transform:rotate(-2.5deg) translateY(-4px)}
+.grupo .nombre{margin-top:1rem}
+
+/* Número de sesión adentro de un d20 */
+.registro li{grid-template-columns:4.6rem 1fr}
+.contenido .registro .numero{display:grid;place-items:center;width:3.3rem;height:3.7rem;background:#7a4bab;color:#fff;font-size:1.35rem;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.registro li:nth-child(3n+2) .numero{background:#d63384}
+.registro li:nth-child(3n) .numero{background:#3b56b5}
+
+/* Ficha de personaje */
+.atributos div{padding:.45rem .2rem .6rem;border:3px solid var(--linea);border-radius:12px 9px 14px 8px;background:#f3effc}
+.atributos div:nth-child(even){border-radius:9px 13px 8px 12px;background:#fdeaf2}
+.atributos dt{font-weight:700}
+.ficha-lado .atributos{margin-top:1.8rem}
+blockquote{padding:.8rem 1.2rem;background:#eae1f9;color:var(--tinta);border-radius:18px 14px 20px 4px}

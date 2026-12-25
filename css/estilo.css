@@ -1,0 +1,119 @@
+@font-face{font-family:Almendra;src:url(../fuentes/almendra-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Almendra;src:url(../fuentes/almendra-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Alegreya;src:url(../fuentes/alegreya-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Alegreya;src:url(../fuentes/alegreya-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Alegreya;src:url(../fuentes/alegreya-latin-400-italic.woff2);font-style:italic;font-display:swap}
+
+/* Colores generales. El de cada campaña (--tela) se define en su archivo de datos. */
+:root{
+  --pano:#1d423d; --pano-claro:#2b5650; --laton:#dcb566;
+  --papel:#e3eae4; --papel-hondo:#cfdad2; --tinta:#14292a; --tinta-suave:#465c5a;
+  --tela:#6b2737; --sobre-tela:#f3f1e4;
+  --titulos:Almendra,Georgia,serif; --cuerpo:Alegreya,Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.1875rem/1.6 var(--cuerpo);color:var(--tinta);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--titulos);line-height:1.12;text-wrap:balance;margin:0}
+img{max-width:100%;height:auto}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--laton);outline-offset:3px}
+
+/* ---------- Portada ---------- */
+.portada{background:var(--pano);color:var(--papel);min-height:100vh;overflow-x:hidden}
+.portada main{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:2rem 1.25rem;text-align:center}
+.portada h1{font-size:clamp(2.5rem,7vw,4rem)}
+.bajada-sitio{margin:.4rem auto 0;max-width:36rem;color:#c3d3cb}
+.carrusel{--ancho:min(17rem,60vw);overflow-x:clip;margin:0 -1.25rem;padding:0 1.25rem}
+.estante{list-style:none;margin:2rem 0 1.5rem;padding:0;position:relative;height:calc(var(--ancho)*1.42);perspective:1400px;touch-action:pan-y;user-select:none}
+.estante li{position:absolute;left:50%;top:0;width:var(--ancho);height:100%;margin-left:calc(var(--ancho)/-2);
+  transform:translateX(calc(var(--d)*88%)) rotateY(calc(var(--d)*-24deg)) scale(.82);filter:brightness(.62);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s,opacity .45s}
+.estante li.actual{transform:none;filter:none}
+.estante li.lejos{opacity:0;pointer-events:none}
+.tomo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;height:100%;
+  padding:1.5rem 1.5rem 1.5rem 2.6rem;background:var(--tela);color:var(--sobre-tela);text-decoration:none;
+  border-radius:3px 9px 9px 3px;box-shadow:inset 1.1rem 0 0 rgb(0 0 0/.24),6px 7px 0 -1px var(--papel-hondo),7px 8px 0 0 rgb(0 0 0/.35);overflow:hidden}
+.tomo::after{content:"";position:absolute;inset:.8rem .8rem .8rem 1.9rem;border:1.5px solid var(--laton);border-radius:2px 5px 5px 2px;pointer-events:none}
+.tomo-nombre{font:700 clamp(1.4rem,5.4vw,1.9rem)/1.1 var(--titulos);text-wrap:balance;max-width:100%}
+.emblema{width:46%;fill:none;stroke:var(--laton);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.tomo img{position:absolute;inset:0 0 0 1.1rem;width:calc(100% - 1.1rem);height:100%;object-fit:cover}
+.con-imagen{justify-content:flex-end}
+.con-imagen .tomo-nombre{position:relative;background:var(--tela);padding:.35rem .8rem;margin-bottom:.4rem}
+.ficha-tomo{max-width:34rem;min-height:9.5rem;margin:0 auto}
+.ficha-tomo p{margin:0 0 .3rem}
+.estado{color:var(--laton);font-style:italic}
+.boton{display:inline-block;margin-top:.8rem;padding:.55rem 1.5rem;background:var(--laton);color:var(--tinta);font-weight:700;text-decoration:none;border-radius:3px}
+.boton:hover{background:#ecca84}
+.controles{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1rem}
+.controles button{background:none;border:0;padding:0;color:inherit;cursor:pointer;width:44px;height:44px}
+.mover svg{width:26px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.controles .mover:disabled{opacity:.3;cursor:default}
+.puntos{display:flex;flex-wrap:wrap;justify-content:center}
+.puntos button{width:28px}
+.puntos button::before{content:"";display:block;width:11px;height:11px;margin:auto;border:1.5px solid var(--laton);transform:rotate(45deg)}
+.puntos [aria-current=true]::before{background:var(--laton)}
+.aviso{max-width:38rem;margin:1rem auto 0;padding:.7rem 1rem;background:var(--papel);color:var(--tinta);text-align:left}
+
+/* ---------- Página de campaña ---------- */
+.libro{background:var(--papel);--enlace:color-mix(in srgb,var(--tela) 65%,var(--tinta))}
+.libro :focus-visible{outline-color:var(--enlace)}
+.cabecera{background:var(--tela);color:var(--sobre-tela);padding:1.25rem max(1.25rem,calc((100% - 66rem)/2)) 0}
+.cabecera a{color:inherit}
+.cabecera :focus-visible{outline-color:currentColor}
+.cabecera h1{font-size:clamp(2.3rem,6vw,3.9rem);margin-top:1.6rem}
+.bajada{margin:.4rem 0 1.6rem;max-width:42rem;font-size:1.25rem;line-height:1.4}
+.solapas{display:flex;gap:.25rem;overflow-x:auto;margin:0 -.9rem;scrollbar-width:none}
+.solapas a{padding:.5rem .9rem .6rem;text-decoration:none;border-radius:5px 5px 0 0;white-space:nowrap}
+.solapas a:hover{background:rgb(255 255 255/.14)}
+.solapas a[aria-current]{background:var(--papel);color:var(--tinta);font-weight:700}
+.solapas a:focus-visible{outline-offset:-4px}
+.contenido{max-width:68.5rem;margin:0 auto;padding:2.5rem 1.25rem 5rem;outline:0}
+.contenido a{color:var(--enlace);text-underline-offset:.15em}
+.contenido h2{font-size:2.1rem;margin-bottom:.9rem}
+.contenido h3{font-size:1.45rem;margin:1.6rem 0 .3rem}
+.contenido section+section,.contenido .dos-columnas+section{margin-top:3rem}
+.contenido p{margin:0 0 .9rem}
+.principal{max-width:40rem;min-width:0}
+.contenido .tipo{color:var(--tinta-suave);font-style:italic}
+.vacio{color:var(--tinta-suave)}
+.dos-columnas{display:grid;gap:3rem}
+.contenido aside section+section{margin-top:2rem}
+.contenido aside h2{font-size:1.5rem;margin-bottom:.4rem}
+.contenido .cuando{font:700 1.6rem/1.2 var(--titulos);color:var(--enlace);margin-bottom:.4rem}
+.retrato{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 3px 3px/40% 40% 3px 3px}
+.inicial{display:grid;place-items:center;background:var(--tela);color:var(--sobre-tela);font:700 4.5rem/1 var(--titulos)}
+.grupo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:2rem 1.5rem}
+.grupo li{max-width:13rem;line-height:1.35}
+.grupo a{text-decoration:none}
+.grupo .nombre{text-decoration:underline;display:block;margin-top:.7rem;font:700 1.35rem/1.15 var(--titulos)}
+.ficha{display:grid;gap:2rem}
+.ficha-lado{max-width:17rem}
+.ficha h2+.tipo{margin-top:-.5rem}
+.atributos{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.2rem 0 0;text-align:center}
+.atributos dt{color:var(--tinta-suave);font-size:1rem}
+.atributos dd{margin:0;font:700 1.7rem/1 var(--titulos)}
+blockquote{margin:1rem 0;font:400 1.5rem/1.3 var(--titulos);color:var(--enlace)}
+.registro{list-style:none;margin:0;padding:0;max-width:46rem}
+.registro li{display:grid;grid-template-columns:3.2rem 1fr;padding:1.1rem 0;border-top:1px solid #aebdb4}
+.registro .numero{font:700 2.1rem/1 var(--titulos);color:var(--enlace)}
+.registro h3{margin:0}
+.registro p:last-child{margin:0}
+.misiones{list-style:none;margin:0;padding:0;max-width:40rem}
+.misiones li{margin-bottom:1rem}
+.misiones p{margin:0}
+.misiones .completada strong,.misiones .fallida strong{font-weight:400;text-decoration:line-through}
+.entrada{max-width:40rem;padding:.2rem 0 .2rem 1rem;margin:0 0 1.4rem -1rem;border-left:4px solid transparent;outline:0}
+.entrada:focus{border-color:var(--tela)}
+.contenido .entrada h3{margin-top:0}
+.mapa{display:block;border-radius:3px}
+.paginas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;max-width:40rem;margin-top:2.5rem;padding-top:1rem;border-top:1px solid #aebdb4}
+@media(min-width:52rem){
+  .dos-columnas{grid-template-columns:minmax(0,1fr) 18rem}
+  .ficha{grid-template-columns:17rem minmax(0,1fr);gap:3.5rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:30rem){
+  .solapas{gap:0;margin:0 -.5rem}
+  .solapas a{padding:.5rem;font-size:1rem}
+}

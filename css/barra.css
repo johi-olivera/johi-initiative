@@ -1,0 +1,18 @@
+/* Barra reducida de la campaña, al bajar por la página. */
+.barra{position:fixed;z-index:5;top:0;left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:1.5rem;
+  padding:.45rem max(1.25rem,calc((100% - 66rem)/2)) 0;background:var(--tela);color:var(--sobre-tela);box-shadow:0 5px 0 rgb(34 54 95/.2);
+  transform:translateY(-115%);visibility:hidden;transition:transform .25s ease-out,visibility 0s .25s}
+.barra.visible{transform:none;visibility:visible;transition:transform .25s ease-out}
+.barra a{color:inherit}
+.barra :focus-visible{outline-color:currentColor}
+.barra-nombre{margin:0;font:700 1.35rem/1.25 var(--titulos);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra .salir{font-size:1rem}
+.barra .solapas{grid-column:1/-1;margin-top:.1rem}
+.barra .solapas a{padding-block:.2rem .35rem;font-size:1.1rem}
+/* Lo que se enfoca con el teclado no queda tapado */
+html{scroll-padding-top:6rem}
+@media(max-width:40rem){
+  .barra .salir{display:none}
+  .barra-nombre{grid-column:1/-1;font-size:1.2rem}
+  .barra .solapas a{font-size:1rem}
+}

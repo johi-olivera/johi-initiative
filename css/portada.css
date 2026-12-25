@@ -1,0 +1,38 @@
+/* Adorno de la bienvenida. El tomo y el movimiento del carrusel no se tocan.
+   Para sacar algo, borrá su bloque. */
+.portada{color:var(--tinta);position:relative}
+
+/* Fondo: cuadrícula de mapa de batalla sobre manchas pastel */
+.portada{background:
+  url(../img/sitio/fondo-cuadricula.svg) 50% 0/240px,
+  url(../img/sitio/fondo-manchas.svg) center/100% 100% no-repeat,
+  #f3effc}
+
+.portada main{position:relative;z-index:1}
+.portada h1{color:var(--linea);font-size:clamp(2.1rem,6vw,3.5rem)}
+.bajada-sitio{color:var(--tinta)}
+
+/* El tomo conserva su letra */
+.tomo-nombre{font-family:Almendra,Georgia,serif}
+
+/* Lo que rodea al tomo, en los colores nuevos */
+.estado{color:var(--rosa)}
+.boton{background:var(--rosa);color:#fff;border-radius:16px 12px 18px 11px/14px 18px 12px 16px}
+.boton:hover{background:#a51a5b}
+.mover{color:var(--linea)}
+.puntos button::before{border-color:var(--violeta)}
+.puntos [aria-current=true]::before{background:var(--violeta)}
+.portada :focus-visible{outline-color:var(--violeta)}
+
+/* Firulete debajo del título */
+.bajada-sitio::after{content:"";display:block;height:30px;margin-top:.9rem;background:url(../img/sitio/filete-garabato.svg) center/contain no-repeat}
+
+/* Dados y garabatos: a los costados si hay lugar, arriba en pantallas angostas */
+@media(min-width:64rem){
+  .portada::before,.portada::after{content:"";position:absolute;top:0;bottom:0;width:min(24vw,26rem);background:center/contain no-repeat;pointer-events:none}
+  .portada::before{left:2.5vw;background-image:url(../img/sitio/garabatos-1.svg)}
+  .portada::after{right:2.5vw;background-image:url(../img/sitio/garabatos-2.svg)}
+}
+@media(max-width:63.99rem){
+  .portada main::before{content:"";flex:none;height:min(120px,28vw);margin-bottom:.8rem;background:url(../img/sitio/garabatos-tira.svg) center/contain no-repeat}
+}
